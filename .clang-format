@@ -1,0 +1,481 @@
+
+# @file:       .clang-format
+# @author:     WubinWang
+# @contact:    wubinstu@163.com
+# @date:       2026-01-01
+# @license:    MIT License
+#
+# Copyright (c) 2026 WubinWang
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+#
+# DISCLAIMER:
+# 1. User acknowledges all application risks and consequences arising from usage
+#    of this software are exclusively borne by the user.
+# 2. The original author shall not be held liable for any direct, indirect,
+#    incidental, special, exemplary or consequential damages.
+# 3. No warranty of fitness for particular purpose or non-infringement is provided.
+
+
+# Description: C/C++ format configuration file
+# Usage:
+# 1. Download LLVM on Website https://github.com/llvm/llvm-project
+# 2. Install LLVM like <LLVM-18.1.8-win64.exe>
+# 3. Ensure that the path of the binary file <clang-format.exe>
+#    is correctly added to the environment variable
+# 4. All Done and Enjoy your trip!
+#    clang-format.exe -i -style=file -assume-filename=<FileName.cpp>
+# 5. Documentation: https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+
+
+
+# 该配置文件的基础风格
+# LLVM
+# Google
+# Chromium
+# Mozilla
+# WebKit
+# Microsoft
+# GNU
+BasedOnStyle: Microsoft
+
+
+# 语言: None, Cpp, Java, JavaScript, ObjC, Proto, TableGen, TextProto
+Language: Cpp
+
+
+# 控制访问修饰符 (public,private,protect) 的缩进偏移 (相对于 class 关键字)
+AccessModifierOffset: -2
+
+
+# 结构数组列对齐
+# Left
+# Right
+# None
+AlignArrayOfStructures: None
+
+
+# 在开括号后的 参数换行和对其行为
+# Align:        如果参数不能在一行内放下, 就在开括号后换行, 并对齐参数
+# DontAlign:    如果参数不能在一行内放下, 就在开括号后换行, 并增加一个缩进
+# AlwaysBreak:  不管参数是否能在一行内放下, 都在开括号后换行, 并增加一个缩进
+# BlockIndent:  不管参数是否能在一行内放下, 都在开括号后换行, 并增加一个缩进, 并且在新的一行放置闭括号
+AlignAfterOpenBracket: Align
+
+
+# 相邻(连续)的赋值语句中等号的对其行为
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossEmptyLines: true
+  AcrossComments: true
+  AlignCompound: true
+  # AlignFunctionPointers: true
+  PadOperators: true
+
+
+# 相邻(连续)的位域的对其行为
+AlignConsecutiveBitFields:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+  AlignCompound: true
+  # AlignFunctionPointers: true
+  PadOperators: true
+
+
+# 相邻(连续)的声明的对其行为
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+  AlignCompound: true
+  # AlignFunctionPointers: true
+  PadOperators: true
+
+
+# 相邻(连续)的宏定义的对其行为
+AlignConsecutiveMacros:
+  Enabled: true
+  AcrossEmptyLines: true
+  AcrossComments: false
+  AlignCompound: true
+  # AlignFunctionPointers: true
+  PadOperators: true
+
+
+# 相邻(连续)的case语句的对其行为
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+  AcrossEmptyLines: true
+  AcrossComments: true
+  # AlignCaseArrows: true
+  AlignCaseColons: true
+
+
+# 控制是否在二元或三元表达式中水平对齐操作数, 具体来说, 这个选项会对齐一个需要分成多行的表达式的操作数
+# true:               开启对齐操作数的功能
+# false:              关闭对齐操作数的功能, 只根据缩进和列限制来格式化表达式
+# 其他可能值
+# Align:              水平对齐二元和三元表达式的操作数
+# DontAlign:          不要对齐二元和三元表达式的操作数
+# AlignAfterOperator: 等效于 ALign + BreakBeforeBinaryOperators, 操作符是非缩进的, 以便包装的操作数与第一行的操作数对齐
+AlignOperands: Align
+
+
+# 控制当一个函数声明或者定义不能放在一行时, 是否允许把所有的参数放在下一行, 即使 BinPackParameters 是 false
+# true:   把所有的参数放在下一行, 并根据 AlignAfterOpenBracket 的设置来对齐或者缩进
+# false:  尽量把参数放在同一行, 如果不能则按照 BinPackParameters 的设置来分行
+AllowAllParametersOfDeclarationOnNextLine: false
+
+
+# 控制是否允许把短的代码块放在一行, 例如if语句或者循环语句的主体
+# Never:  不允许把短的代码块放在一行, 即使它们只有一条语句
+# Empty:  只允许把空的代码块放在一行, 例如空的构造函数或者析构函数
+# Always: 允许把任何短的代码块放在一行, 无论它们是否和控制语句在同一行, 或者是否有else分支
+AllowShortBlocksOnASingleLine: Always
+
+
+# 控制是否允许把短的 case 标签放在一行
+# true:   开启这个功能, 把短的case标签放在一行
+# false:  关闭这个功能, 把case标签和对应的语句分成两行
+AllowShortCaseLabelsOnASingleLine: true
+
+
+# 控制是否允许把短的函数定义放在一行, 例如内联函数或者空函数
+# None:       不允许把短的函数定义放在一行, 即使它们只有一条语句或者没有语句
+# Inline:     只允许把短的函数定义放在一行, 如果它们和函数声明在同一行
+# InlineOnly: 只允许把短的函数定义放在一行, 如果它们和函数声明在同一行, 并且没有虚拟的或者纯虚的修饰符
+# Empty:      只允许把空的函数定义放在一行, 例如空的构造函数或者析构函数
+# All:        允许把任何短的函数定义放在一行, 无论它们是否和函数声明在同一行, 或者是否有虚拟的或者纯虚的修饰符
+AllowShortFunctionsOnASingleLine: All
+
+
+# 控制是否允许把短的if语句放在一行
+# Never:          从不把短 if 放在同一行
+# WithoutElse:    只有当没有else语句时, 才把短 if 放在同一行
+# OnlyFirstIf:    将简短的if语句放在同一行, 而不是 else if 或 else 语句
+# AllIfsAndElse:  总是把简短的if,  else if 和 else 语句放在同一行
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+
+
+# 控制是否允许把短的 lambda 表达式放在一行
+# None:   永远不要将 lambda 合并成一行
+# Inline: 如果 lambda 是函数的参数, 则将 lambda 合并为一行
+# All:    合并所有的 lambda 拟合在一行上
+AllowShortLambdasOnASingleLine: All
+
+
+# 控制短循环是否放在同一行
+AllowShortLoopsOnASingleLine: true
+
+
+# 控制是否在函数声明或者定义的返回类型后换行
+# None:           不在返回类型后换行, 即使它超过了列限制
+# All:            总是在返回类型后换行, 无论它是否超过了列限制
+# TopLevel:       只在顶层的函数声明或者定义的返回类型后换行, 不包括类成员函数或者lambda表达式
+# AllDefinitions: 只在函数定义的返回类型后换行, 不包括函数声明或者类成员函数
+AlwaysBreakAfterReturnType: None
+
+
+# 控制是否在模板声明后强制换行
+# No:         不在模板声明后强制换行, 即使它超过了列限制
+# MultiLine:  只在模板声明后强制换行, 如果它超过了列限制
+# Yes:        总是在模板声明后强制换行, 无论它是否超过了列限制
+AlwaysBreakTemplateDeclarations: Yes
+
+
+# 控制在不同的上下文中花括号的换行风格
+# Attach:     总是把花括号附加到周围的上下文, 不换行
+# Linux:      仅在函数, 命名空间和类的定义前换行
+# Stroustrup: 仅在函数定义, catch 和 else 前换行
+# Allman:     总是在花括号前换行
+# GNU:        总是在花括号前换行, 并且给控制语句的花括号增加一个缩进层级
+# Custom:     自定义花括号的换行风格, 可以针对不同的上下文设置不同的选项
+BreakBeforeBraces: Custom
+# BraceWrapping:
+#   AfterCaseLabel: true
+#   AfterClass: true
+#   AfterControlStatement: Never
+#   AfterEnum: true
+#   AfterFunction: true
+#   AfterNamespace: true
+#   AfterStruct: true
+#   AfterUnion: true
+#   AfterExternBlock: true
+#   BeforeCatch: true
+#   BeforeElse: true
+#   # IndentBraces: true
+#   SplitEmptyFunction: true
+#   SplitEmptyRecord: true
+#   SplitEmptyNamespace: true
+BraceWrapping:
+  AfterCaseLabel: false
+  AfterClass: false
+  AfterControlStatement: Never
+  AfterEnum: false
+  AfterFunction: false
+  AfterNamespace: false
+  AfterStruct: false
+  AfterUnion: false
+  AfterExternBlock: false
+  BeforeCatch: false
+  BeforeElse: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+
+# 控制在二元或三元表达式中是否在操作符前换行
+# None:           在操作符之后换行
+# NonAssignment:  只在非赋值操作符前换行, 例如加减乘除等
+# All:            在所有操作符前换行, 包括赋值操作符
+BreakBeforeBinaryOperators: None
+
+
+# 控制是否在三元操作符前换行 (condition ? firstValue : SecondValue)
+# true:   开启这个功能, 把三元操作符放在换行符之后
+# false:  关闭这个功能, 把三元操作符放在换行符之前
+BreakBeforeTernaryOperators: true
+
+
+# 控制在构造函数定义的成员初始化列表中是否换行
+# BeforeColon:  在冒号之前换行, 并在逗号之后换行
+# BeforeComma:  在冒号和逗号之前, 并将逗号与冒号对齐
+# AfterColon:   在冒号和逗号之后换行
+BreakConstructorInitializers: AfterColon
+
+
+# 控制在类的继承列表中是否换行
+# BeforeComma:  在冒号和逗号之前换行, 并将逗号与冒号对齐
+# BeforeColon:  在冒号之前和逗号之后换行
+# AfterColon:   在冒号和逗号之后换行
+# AfterComma:   仅在逗号之后换行
+BreakInheritanceList: AfterColon
+
+
+# 设置代码的列限制, 也就是每行代码的最大字符数, 0 表示没有列限制
+ColumnLimit: 0
+
+# 控制是否尝试把所有的命名空间声明放在同一行, 例如 namespace A { namespace B { namespace C { }}}
+CompactNamespaces: false
+
+# 设置当一个语句或者表达式不能放在一行时, 后续的行的缩进宽度
+ContinuationIndentWidth: 4
+
+
+# 控制是否在访问修饰符 (public, private, protected) 之后插入一个空行
+# Never:        删除访问修饰符后的所有空行
+# Leave:        在访问修饰符之后保留现有的空行
+# Always:       总是在访问修饰符之后插入空行, 无论它和上一个访问修饰符之间有没有代码
+EmptyLineAfterAccessModifier: Leave
+
+
+# 控制是否在访问修饰符 (public, private, protected) 之前插入一个空行
+# Never:        删除访问修饰符前的所有空行
+# Leave:        在访问修饰符之前保留现有的空行
+# LogicalBlock: 只有当访问修饰符开始一个新的逻辑块(一个/多个成员)时才添加空行
+# Always:       总是在访问修饰符之前插入空行, 无论它和上一个访问修饰符之间有没有代码
+EmptyLineBeforeAccessModifier: LogicalBlock
+
+
+# 控制命名空间结尾的注释 (短的命名空间不生效)
+FixNamespaceComments: true
+
+
+# 控制是否在case标签前增加一个缩进层级, 例如 switch 语句中的 case 分支
+# true:   开启这个功能, 把 case 标签缩进一个层级
+# false:  关闭这个功能, 把case标签和switch语句对齐
+IndentCaseLabels: true
+
+
+# 控制 extern "C" 中的缩进
+# NoIndent, Indent, AfterExternBlock
+IndentExternBlock: NoIndent
+
+
+# 控制label(goto)缩进
+IndentGotoLabels: true
+
+
+# 控制是否在预处理器指令前增加一个缩进层级
+# None:       不在预处理器指令前增加缩进, 即使它们在代码块中
+# AfterHash:  在预处理器指令的#符号后增加缩进, 以对齐它们的内容
+# BeforeHash: 在预处理器指令的#符号前增加缩进，以对齐它们的符号
+IndentPPDirectives: None
+
+
+# 缩进长度
+IndentWidth: 4
+
+
+# 控制是否在文件末尾插入一个空行
+InsertNewlineAtEOF: true
+
+
+# 控制魔法数字分隔符
+# IntegerLiteralSeparator:
+#   Binary: 4
+#   Decimal: 3
+#   Hex: 2
+#   BinaryMinDigits: 7
+#   DecimalMinDigits: 5
+#   HexMinDigits: 6
+
+
+# 控制是否保留代码块开头的空行, 例如函数或者循环的主体
+KeepEmptyLinesAtTheStartOfBlocks: true
+
+
+# 设置要保留的连续空行的最大数目
+MaxEmptyLinesToKeep: 2
+
+
+# 控制是否在命名空间的声明中增加缩进
+# None:   不在命名空间的声明中增加缩进
+# Inner:  只在嵌套的命名空间的声明中增加缩进
+# All:    在所有的命名空间的声明中增加缩进
+NamespaceIndentation: All
+
+
+# 控制指针或者引用的对齐方式, 即是和类型名对齐还是和变量名对齐
+# Left:     把指针或者引用的符号放在类型名的右边, 和变量名对齐
+# Right:    把指针或者引用的符号放在变量名的左边, 和类型名对齐
+# Middle:   把指针或者引用的符号放在类型名和变量名之间, 用空格分隔
+PointerAlignment: Middle
+
+
+# 设置引用变量的对齐方式
+# Left:       左对齐，并在左边添加一个空格
+# Right:      右对齐，并在右边添加一个空格
+# Middle:     居中对齐，并在两边都添加一个空格
+# Pointer:    与指针变量的 "*" 符号保持一致的对齐方式
+ReferenceAlignment: Middle
+
+
+# 控制是否重新排列注释的内容, 使其符合列限制和对齐方式
+ReflowComments: false
+
+
+# 指定使用空行分隔定义块, 包括类, 结构体, 枚举和函数
+# Leave:  保留原有的空行数目
+# Always: 在定义块之间插入空行
+# Never:  删除定义块之间的任何空行
+SeparateDefinitionBlocks: Always
+
+
+# 控制是否在C风格的强制类型转换后面添加一个空格, 比如 int a = (int) b;
+SpaceAfterCStyleCast: true
+
+# 控制是否在逻辑非(!)符号后添加一个空格
+SpaceAfterLogicalNot: false
+
+# 控制是否在 template 关键字后添加一个空格
+SpaceAfterTemplateKeyword: true
+
+# 控制是否在赋值语句操作符前添加一个空格
+SpaceBeforeAssignmentOperators: true
+
+# 控制是否在 switch 的 case 语句的冒号(:)前添加一个空格
+SpaceBeforeCaseColon: false
+
+# c++11:初始化列表前是否添加一个空格
+SpaceBeforeCpp11BracedList: true
+
+# 控制是否在构造函数初始化列表的冒号(:)前添加一个空格
+SpaceBeforeCtorInitializerColon: true
+
+# 控制是否在子类继承父类的冒号(:)前添加一个空格
+SpaceBeforeInheritanceColon: true
+
+
+# 控制是否在开括号之前添加一个空格
+# Never:                                不要在圆括号前加空格
+# ControlStatements:                    只在控制语句关键字(for/if/while...)后的左括号前加空格
+# ControlStatementsExceptControlMacros: +控制语句, 但是除去foreach宏
+# NonEmptyParentheses:                  只有当圆括号不是空的时候, 才在圆括号前加空格
+# Always:                               其他规则约束和宏除外, 全部加空格
+# Custom:                               自定义
+SpaceBeforeParens: Always
+
+# 控制是否在 (增强/范围 for循环) 的冒号(:)前添加一个空格
+SpaceBeforeRangeBasedForLoopColon: true
+
+# 控制左方括号前面是否有空格, Lambdas不会受到影响
+SpaceBeforeSquareBrackets: false
+
+# 控制是否在空白大括号内添加一个空格
+SpaceInEmptyBlock: false
+
+# (已经废弃) 控制是否在空白圆括号内添加一个空格
+SpaceInEmptyParentheses: false
+
+# 控制行尾注释前的空格数
+SpacesBeforeTrailingComments: 2
+
+# 控制是否在尖括号中添加空格
+SpacesInAngles: Never
+
+# 控制是否在C风格的类型转换的括号中添加空格, 比如 int a = ( int ) b;
+SpacesInCStyleCastParentheses: false
+
+# 控制是否在容器字面量(如数组, 字典, 集合等)的括号中添加空格
+SpacesInContainerLiterals: false
+
+# (已经弃用) 控制圆括号里的空格
+SpacesInParentheses: false
+
+# 控制方括号里的空格
+SpacesInSquareBrackets: false
+
+
+# 控制制表符长度
+TabWidth: 4
+
+
+# 控制是否使用制表符(tab)来缩进代码
+# Never:                          只使用空格
+# ForIndentation:                 只会使用制表符来缩进代码, 而使用空格来对齐代码
+# ForContinuationAndIndentation:  用制表符填充所有前导空白, 并使用空格对齐出现在一行内(例如连续赋值和声明)
+UseTab: Never
+
+
+# 解析和格式化与此标准兼容的c++结构
+# 可选项: c++03, c++11, c++14, c++17, c++20, Latest, Auto
+Standard: Auto
+
+
+# 控制是否对#include进行排序
+# Never:            不进行排序
+# CaseInsensitive:  不区分大小写按照字母顺序的方式进行排序
+# CaseSensitive:    区分大小写按照字母顺序的方式进行排序
+# Custom:           自定义
+SortIncludes: CaseInsensitive
+IncludeCategories:
+  - Regex: '^<.*\.h>'
+    Priority: 1
+  - Regex: '^<.*'
+    Priority: 2
+  - Regex: '.*'
+    Priority: 3
+
+
+# 控制头文件"块"的分组
+# Preserve, Merge, Regroup
+IncludeBlocks: Regroup
