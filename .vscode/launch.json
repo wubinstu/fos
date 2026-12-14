@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FOS: QEMU + GDB",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/fos.elf",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "miDebuggerServerAddress": "localhost:1234",
+            "setupCommands": [
+                {
+                    "text": "set architecture i386",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "set disassembly-flavor intel",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "set pagination off",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "hbreak kernel_main",
+                    "ignoreFailures": false
+                }
+            ],
+            "preLaunchTask": "QEMU: debug (wait for GDB)"
+        }
+    ]
+}

@@ -35,7 +35,7 @@
 
 cmake_minimum_required(VERSION 3.7...3.27)
 
-project(cpplib
+project(fos
         DESCRIPTION ""
         VERSION 1.0.1
         LANGUAGES ASM C CXX)
@@ -51,6 +51,35 @@ set(CMAKE_C_STANDARD 23)
 set(CMAKE_CXX_STANDARD 23)
 
 enable_testing()
+
+
+
+
+add_executable(fos.elf
+    src/kernel/boot.S
+    src/kernel/main.c
+)
+
+target_compile_options(fos.elf PRIVATE
+    -m32
+    -ffreestanding
+    -fno-pie
+    -fno-stack-protector
+    -fno-asynchronous-unwind-tables
+    -fno-unwind-tables
+    $<$<CONFIG:Debug>:-g>
+    $<$<CONFIG:Debug>:-O0>
+)
+
+target_link_options(fos.elf PRIVATE
+    -m32
+    -nostdlib
+    -no-pie
+    -Wl,--build-id=none
+    -Wl,-T,${CMAKE_CURRENT_SOURCE_DIR}/src/kernel/linker.ld
+    -Wl,-e,_start
+)
+
 
 
 string(TIMESTAMP BUILD_TIMESTAMP "%Y-%m-%d %H:%M:%S")
