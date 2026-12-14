@@ -2,10 +2,15 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "FOS: build",
+            "label": "FOS: BUILD",
             "type": "shell",
             "command": "cmake",
-            "args": ["--build", "${workspaceFolder}/build"],
+            "args": [
+                "--build",
+                "${command:cmake.buildDirectory}",
+                "--target",
+                "fos"
+            ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -13,18 +18,31 @@
             "problemMatcher": []
         },
         {
-            "label": "QEMU: run",
+            "label": "QEMU: RUN",
             "type": "shell",
-            "command": "${workspaceFolder}/scripts/run_qemu.sh",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${command:cmake.buildDirectory}",
+                "--target",
+                "qemu-run"
+            ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
+            "isBackground": false,
             "problemMatcher": []
         },
         {
-            "label": "QEMU: debug (wait for GDB)",
+            "label": "QEMU: DEBUG",
             "type": "shell",
-            "command": "${workspaceFolder}/scripts/debug_qemu.sh",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${command:cmake.buildDirectory}",
+                "--target",
+                "qemu-debug"
+            ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -32,7 +50,7 @@
             "problemMatcher": {
                 "owner": "qemu",
                 "pattern": {
-                    "regexp": "^(.*)$",
+                    "regexp": "^(?!)(.*)$",
                     "message": 1
                 },
                 "background": {

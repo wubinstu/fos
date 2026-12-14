@@ -14,13 +14,6 @@ from pathlib import Path
 # 要格式化的文件夹（位于脚本所在目录的上级目录）
 DIRS = [
     "test",
-    "buffer",
-    "decoder_engine",
-    "params",
-    "point_container",
-    "thread_pool",
-    "trigger",
-    "trigger_thread_pool",
 ]
 
 # 支持的 C/C++ 文件扩展名

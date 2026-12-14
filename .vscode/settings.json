@@ -6,5 +6,37 @@
     "C_Cpp.vcpkg.enabled": true,
     "C_Cpp.formatting": "clangFormat",
     "C_Cpp.clang_format_style": "file",
-    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "cmake.debugConfig": {
+        "type": "cppdbg",
+        "MIMode": "gdb",
+        "miDebuggerServerAddress": "localhost:1234",
+        "stopAtConnect": true,
+        "stopAtEntry": true,
+        "setupCommands": [
+            {
+                "text": "set architecture i386",
+                "ignoreFailures": true
+            },
+            {
+                "text": "set disassembly-flavor intel",
+                "ignoreFailures": true
+            },
+            {
+                "text": "set pagination off",
+                "ignoreFailures": true
+            }
+        ],
+        "postRemoteConnectCommands": [
+            {
+                "text": "hbreak kernel_main",
+                "ignoreFailures": true
+            },
+            {
+                "text": "continue",
+                "ignoreFailures": true
+            }
+        ],
+        "preLaunchTask": "QEMU: DEBUG"
+    }
 }

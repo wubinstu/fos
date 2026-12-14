@@ -7,7 +7,8 @@
             "request": "launch",
             "program": "${workspaceFolder}/build/fos.elf",
             "args": [],
-            "stopAtEntry": false,
+            "stopAtEntry": true,
+            "stopAtConnect": true,
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
@@ -26,13 +27,19 @@
                 {
                     "text": "set pagination off",
                     "ignoreFailures": true
-                },
-                {
-                    "text": "hbreak kernel_main",
-                    "ignoreFailures": false
                 }
             ],
-            "preLaunchTask": "QEMU: debug (wait for GDB)"
+            "postRemoteConnectCommands": [
+                {
+                    "text": "hbreak kernel_main",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "continue",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "QEMU: DEBUG"
         }
     ]
 }

@@ -322,7 +322,7 @@ ELF 32-bit LSB executable
 
 Shell 脚本只封装 QEMU，不承担构建工作。
 
-新建 `scripts/run_qemu.sh`：
+新建 `scripts/qemu_run.sh`：
 
 ```bash
 #!/usr/bin/env bash
@@ -353,13 +353,13 @@ exec qemu-system-i386 \
 赋予执行权限：
 
 ```bash
-chmod +x scripts/run_qemu.sh
+chmod +x scripts/qemu_run.sh
 ```
 
 运行：
 
 ```bash
-./scripts/run_qemu.sh
+./scripts/qemu_run.sh
 ```
 
 预期看到：
@@ -386,7 +386,7 @@ FOS stage 1: serial output works!
 
 ## 11. 编写调试启动脚本
 
-新建 `scripts/debug_qemu.sh`：
+新建 `scripts/qemu_debug.sh`：
 
 ```bash
 #!/usr/bin/env bash
@@ -422,7 +422,7 @@ exec qemu-system-i386 \
 赋予执行权限：
 
 ```bash
-chmod +x scripts/debug_qemu.sh
+chmod +x scripts/qemu_debug.sh
 ```
 
 两个新增参数的含义：
@@ -437,7 +437,7 @@ chmod +x scripts/debug_qemu.sh
 在第一个终端启动 QEMU：
 
 ```bash
-./scripts/debug_qemu.sh
+./scripts/qemu_debug.sh
 ```
 
 它应该停住，不输出内核文字，因为 CPU 正等待 GDB。
@@ -471,7 +471,7 @@ info registers eip
 
 说明：
 
-- `hbreak kernel_main`：在函数入口设置硬件断点。QEMU 的 `-kernel` 镜像区域对软件断点支持有限，本章统一使用硬件断点。
+- `hbreak kernel_main`：在函数入口设置硬件断点。这是手动 GDB 流程使用的断点方式；第 13 节的 VS Code 图形界面调试则优先使用编辑器中的断点。
 - `continue`：让虚拟 CPU 运行到断点。
 - `next`：执行一行源码，但不进入函数内部。
 - `print message`：查看指针变量。
@@ -511,7 +511,7 @@ quit
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "FOS: build",
+            "label": "FOS: BUILD",
             "type": "shell",
             "command": "cmake",
             "args": ["--build", "${workspaceFolder}/build"],
@@ -522,18 +522,18 @@ quit
             "problemMatcher": []
         },
         {
-            "label": "QEMU: run",
+            "label": "QEMU: RUN",
             "type": "shell",
-            "command": "${workspaceFolder}/scripts/run_qemu.sh",
+            "command": "${workspaceFolder}/scripts/qemu_run.sh",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": []
         },
         {
-            "label": "QEMU: debug (wait for GDB)",
+            "label": "QEMU: DEBUG",
             "type": "shell",
-            "command": "${workspaceFolder}/scripts/debug_qemu.sh",
+            "command": "${workspaceFolder}/scripts/qemu_debug.sh",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -541,7 +541,7 @@ quit
             "problemMatcher": {
                 "owner": "qemu",
                 "pattern": {
-                    "regexp": "^(.*)$",
+                    "regexp": "^(?!)(.*)$",
                     "message": 1
                 },
                 "background": {
@@ -567,7 +567,8 @@ quit
             "request": "launch",
             "program": "${workspaceFolder}/build/fos.elf",
             "args": [],
-            "stopAtEntry": false,
+            "stopAtEntry": true,
+            "stopAtConnect": true,
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
@@ -586,31 +587,39 @@ quit
                 {
                     "text": "set pagination off",
                     "ignoreFailures": true
-                },
-                {
-                    "text": "hbreak kernel_main",
-                    "ignoreFailures": false
                 }
             ],
-            "preLaunchTask": "QEMU: debug (wait for GDB)"
+            "postRemoteConnectCommands": [
+                {
+                    "text": "hbreak kernel_main",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "continue",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "QEMU: DEBUG"
         }
     ]
 }
 ```
 
-这个配置没有把 `fos.elf` 当作宿主机程序启动。`miDebuggerServerAddress` 告诉 C++ 调试器连接 QEMU；`program` 用于提供 ELF 和源码符号。`setupCommands` 中的 `hbreak kernel_main` 会在连接后设置硬件断点。
+这个配置没有把 `fos.elf` 当作宿主机程序启动。`miDebuggerServerAddress` 告诉 C++ 调试器连接 QEMU；`program` 用于提供 ELF 和源码符号。`setupCommands` 在远程目标加载前执行，用于设置架构、反汇编风格和分页显示。
+
+当前实际可用的断点方式是在 VS Code 编辑器中点击行号左侧设置图形化断点。`stopAtConnect: true` 让调试器连接 QEMU 后先暂停，方便设置断点并观察启动阶段。`postRemoteConnectCommands` 中的 `hbreak kernel_main` 和 `continue` 是自动设置硬件断点的尝试；在部分 `cppdbg`/QEMU 组合中它们不会按预期生效，因此这里将 `ignoreFailures` 设为 `true`，调试流程不依赖这两条命令。
 
 使用步骤：
 
-1. 先执行一次 `FOS: build`，确保 `build/fos.elf` 是最新的。
-2. 暂时不要在编辑器左侧点击断点。QEMU 的 `-kernel` 镜像区域对普通软件断点支持有限，本教程使用配置中的硬件断点。
+1. 先执行一次 `FOS: BUILD`，确保 `build/fos.elf` 是最新的。
+2. 打开 `src/kernel/main.c`，在 `kernel_main` 或 `serial_write` 的可执行行左侧点击，设置一个红色断点。
 3. 按 `F5`，或选择调试配置 `FOS: QEMU + GDB`。
-4. VS Code 自动启动 QEMU，再连接 GDB。
-5. 程序应自动停在 `kernel_main`，可以查看 Variables、Call Stack、Watch 和源码行。
-6. 按 `F10` 单步，按 `F5` 继续。
+4. VS Code 自动启动 QEMU，再连接 GDB。连接后 CPU 通常先停在复位入口附近，这是正常的。
+5. 如果还没有命中第 2 步设置的断点，按一次 `F5` 继续运行；程序应停在图形化断点处。
+6. 命中断点后，可以查看 Variables、Call Stack、Watch 和源码行，按 `F10` 单步。
 7. 调试结束后，点击 QEMU 任务终端的停止按钮，避免它继续占用 1234 端口。
 
-如果要在 `serial_write` 设置断点，可以停止调试，把 `setupCommands` 中的 `hbreak kernel_main` 改成 `hbreak serial_write`，再重新开始。也可以使用第 12 节的手动 GDB 流程。
+如果图形化断点没有命中，不要只检查 `postRemoteConnectCommands` 中的 `hbreak kernel_main`。先确认编辑器中的断点是红色的、当前构建是 Debug，并且在连接 QEMU 后执行过继续运行。也可以使用第 12 节的手动 GDB 流程，通过 `hbreak kernel_main` 或 `hbreak serial_write` 验证目标代码是否能够命中硬件断点。
 
 如果按 `F5` 提示端口已被占用，通常是上一次 QEMU 还没结束。先停止旧任务，不要连续启动多个调试虚拟机。
 
@@ -660,13 +669,16 @@ cmake --build build
 
 ### GDB 停不下来
 
-确认：
+VS Code 图形界面调试优先使用编辑器中的断点。依次确认：
 
 - QEMU 使用了 `-gdb tcp::1234 -S`。
-- GDB 执行了 `target remote :1234`。
+- GDB 已经通过 `target remote :1234` 或 `miDebuggerServerAddress` 连接目标。
 - 构建类型是 `Debug`，ELF 中保留符号。
-- 使用的是 `hbreak kernel_main`，而不是普通 `break`。QEMU 的 `-kernel` 镜像区域对软件断点支持有限，第一章统一使用硬件断点。
-- 断点函数名是 `kernel_main`，不是 `_start`。
+- 编辑器行号左侧的断点已变成红色，并且设置在 `kernel_main` 或 `serial_write` 的可执行行。
+- 连接 QEMU 后执行过 `F5`/继续运行。`stopAtConnect: true` 会先停在复位入口附近，这不代表断点无效。
+- 如果使用第 12 节的手动 GDB 流程，函数名应为 `kernel_main` 或 `serial_write`，不是 `_start`。
+
+`postRemoteConnectCommands` 中的自动 `hbreak kernel_main` 在部分环境中不会命中；只要图形化断点能够停下并支持单步，就可以继续本章练习，不必把自动硬件断点作为验收条件。
 
 ### GDB 提示没有源码或行号
 
@@ -718,13 +730,13 @@ Hello from my kernel!
 
 ## 16. 本章验收清单
 
-- [ ] 我理解了 `_start` 为什么要准备栈。
-- [ ] 我能用 CMake + Ninja 生成带符号的 32-bit `build/fos.elf`。
-- [ ] 我能在 QEMU 串口看到 `FOS stage 1: serial output works!`。
-- [ ] 我知道 KVM 和 TCG 的区别，脚本能自动选择。
-- [ ] 我能在 `kernel_main` 或 `serial_write` 中设置 GDB 断点。
-- [ ] 我能查看变量、字符串、调用栈和指令指针。
-- [ ] 我知道 CMake 负责构建，QEMU 负责运行，GDB 负责观察。
-- [ ] 我完成了至少一个练习。
+- [x] 我理解了 `_start` 为什么要准备栈。
+- [x] 我能用 CMake + Ninja 生成带符号的 32-bit `build/fos.elf`。
+- [x] 我能在 QEMU 串口看到 `FOS stage 1: serial output works!`。
+- [x] 我知道 KVM 和 TCG 的区别，脚本能自动选择。
+- [x] 我能在 `kernel_main` 或 `serial_write` 中设置 GDB 断点。
+- [x] 我能查看变量、字符串、调用栈和指令指针。
+- [x] 我知道 CMake 负责构建，QEMU 负责运行，GDB 负责观察。
+- [x] 我完成了至少一个练习。
 
 全部完成后，再进入下一阶段的启动约定与内存布局学习。下一阶段会解释：QEMU 当前怎样加载 ELF、GRUB 怎样加载内核，以及链接脚本中的地址为什么这样安排。

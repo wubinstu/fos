@@ -54,13 +54,14 @@ enable_testing()
 
 
 
-
-add_executable(fos.elf
+add_executable(${PROJECT_NAME}
     src/kernel/boot.S
     src/kernel/main.c
 )
 
-target_compile_options(fos.elf PRIVATE
+set_target_properties(${PROJECT_NAME} PROPERTIES SUFFIX .elf)
+
+target_compile_options(${PROJECT_NAME} PRIVATE
     -m32
     -ffreestanding
     -fno-pie
@@ -71,13 +72,27 @@ target_compile_options(fos.elf PRIVATE
     $<$<CONFIG:Debug>:-O0>
 )
 
-target_link_options(fos.elf PRIVATE
+target_link_options(${PROJECT_NAME} PRIVATE
     -m32
     -nostdlib
     -no-pie
     -Wl,--build-id=none
     -Wl,-T,${CMAKE_CURRENT_SOURCE_DIR}/src/kernel/linker.ld
     -Wl,-e,_start
+)
+
+add_custom_target(qemu-run
+    COMMAND
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts/qemu_run.sh"
+        "$<TARGET_FILE:${PROJECT_NAME}>"
+    USES_TERMINAL
+)
+
+add_custom_target(qemu-debug
+    COMMAND
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts/qemu_debug.sh"
+        "$<TARGET_FILE:${PROJECT_NAME}>"
+    USES_TERMINAL
 )
 
 

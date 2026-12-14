@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ELF_FILE="$ROOT_DIR/build/fos.elf"
+ELF_FILE="${1:-$ROOT_DIR/build/fos.elf}"
 
 if [[ ! -f "$ELF_FILE" ]]; then
     echo "Missing $ELF_FILE. Run: cmake --build build" >&2
