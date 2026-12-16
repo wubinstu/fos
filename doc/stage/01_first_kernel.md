@@ -3,6 +3,37 @@
 > 前置条件：已经完成 [环境安装](../env_install.md)，`test/env_install` 的编译和 KVM 启动探针可用。
 >
 > 本阶段成果：使用 CMake 构建正式内核，在 QEMU 串口看到输出，并用 GDB 暂停到内核函数中。
+>
+> 本章原始文档快照 tag：`fos-raw-doc-chapter-01`；工程化快照 tag：`fos-engineered-chapter-01`。两者之间的差异见[第一阶段偏离说明](01_first_kernel_deviation.md)。
+
+## 0. 如何把代码对齐到本章
+
+本章有两个固定快照：
+
+| tag | 用途 |
+|---|---|
+| `fos-raw-doc-chapter-01` | 跟着本章手抄代码后的原始状态 |
+| `fos-engineered-chapter-01` | 加入 Python 脚本、自动路径调试配置、一键调试扩展和练习后的工程化状态 |
+
+重新按照本章原始流程学习或复现实验时，切换到 raw 快照：
+
+```bash
+git checkout fos-raw-doc-chapter-01
+```
+
+想查看第一阶段工程化后的样子，切换到 engineered 快照：
+
+```bash
+git checkout fos-engineered-chapter-01
+```
+
+想回到继续开发的主分支时：
+
+```bash
+git checkout main
+```
+
+原始快照中有一个历史拼写问题：实际脚本名是 `scripts/run_qume.sh`，而教程写作 `scripts/run_qemu.sh`。复现 raw 快照时请以仓库中的实际文件名为准。当前主分支已经把脚本改成 Python，不受这个问题影响。
 
 ## 1. 这一章学什么
 

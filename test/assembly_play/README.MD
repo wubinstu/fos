@@ -40,4 +40,3 @@ less test/assembly_play/asm/01_asm_output.s
 # 清理当前目录生成的所有 .s
 cmake --build build --target assembly-play-clean
 ```
-

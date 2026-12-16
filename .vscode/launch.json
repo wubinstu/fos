@@ -1,0 +1,55 @@
+{
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "fosExecutable",
+            "type": "command",
+            "command": "cmake.launchTargetPath",
+            "args": {
+                "targetName": "fos"
+            }
+        }
+    ],
+    "configurations": [
+        {
+            "name": "FOS: QEMU + GDB",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${input:fosExecutable}",
+            "args": [],
+            "stopAtConnect": true,
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "miDebuggerServerAddress": "${config:fos.gdbHost}:${config:fos.gdbPort}",
+            "setupCommands": [
+                {
+                    "text": "set architecture i386",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "set disassembly-flavor intel",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "set pagination off",
+                    "ignoreFailures": true
+                }
+            ],
+            "postRemoteConnectCommands": [
+                {
+                    "text": "hbreak kernel_main",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "continue",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "QEMU: DEBUG"
+        }
+    ]
+}

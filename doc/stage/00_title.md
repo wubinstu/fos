@@ -4,6 +4,8 @@
 >
 > 安装准备见 [环境安装](../env_install.md)，当前阶段见
 > [01：第一个能输出、能调试的内核](01_first_kernel.md)。
+> 第一章原始快照与工程化快照的差异见
+> [第一阶段偏离说明](01_first_kernel_deviation.md)。
 
 ## 1. 这套教程怎么学
 
@@ -48,6 +50,15 @@
 
 后续章节不会提前展开。等当前阶段熟悉后，再写下一阶段的详细教程。
 
+### 快照 tag 约定
+
+每章保留两个固定快照：
+
+- `fos-raw-doc-chapter-NN`：跟着文档手抄代码后的原始状态。
+- `fos-engineered-chapter-NN`：加入工具链调整、练习和个性化调试配置后的工程化状态。
+
+偏离说明只描述这两个 tag 之间的闭区间，不跟随主分支更新。这样教程保持稳定，主分支也可以继续开发。
+
 ## 4. 当前目录是否合理
 
 当前结构基本合理，只需要随开发阶段逐步增加内容：
@@ -59,12 +70,20 @@ fos/
 │   ├── env_install.md      # 只讲环境安装和基础验证
 │   └── stage/
 │       ├── 00_title.md     # 总体路线，本文件
-│       └── 01_first_kernel.md
+│       ├── 01_first_kernel.md
+│       └── 01_first_kernel_deviation.md
 ├── scripts/                # 格式化、运行、调试等辅助脚本
-├── src/                    # 正式源码，目前为空
+├── src/
+│   └── kernel/             # 正式内核源码
 ├── test/
-│   └── init/               # 环境探针，保留作为学习记录
-├── .vscode/                # code-server 的工作区和调试配置
+│   ├── env_install/        # 环境探针和安装脚本
+│   └── assembly_play/      # 宿主 Linux 内联汇编练习
+├── .vscode/
+│   ├── extensions/
+│   │   └── fos-debug-button/  # 本地工作区扩展源码
+│   ├── launch.json         # 内核调试配置
+│   ├── tasks.json          # 构建、运行和调试任务
+│   └── settings.json
 ├── build/                  # CMake 生成目录，不手工管理
 └── .cache/                 # 工具缓存，不手工管理
 ```

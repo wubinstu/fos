@@ -13,7 +13,11 @@
                 "assembly-play-clean"
             ],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "detail": "Clean AssemblyPlay asm File",
+                    "hide": false
+                }
             },
             "isBackground": false,
             "problemMatcher": []
@@ -29,7 +33,11 @@
                 "qemu-run"
             ],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "detail": "Run FOS in QEMU",
+                    "hide": false
+                }
             },
             "isBackground": false,
             "problemMatcher": []
@@ -45,7 +53,11 @@
                 "qemu-debug"
             ],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}",
+                "statusbar": {
+                    "detail": "Start QEMU with GDB stub",
+                    "hide": false
+                }
             },
             "isBackground": true,
             "problemMatcher": {

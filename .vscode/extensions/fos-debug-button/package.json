@@ -1,0 +1,22 @@
+{
+    "name": "fos-debug-button",
+    "displayName": "FOS Debug Button",
+    "description": "One-click start for the FOS QEMU + GDB launch configuration.",
+    "version": "0.0.1",
+    "publisher": "local",
+    "engines": {
+        "vscode": "^1.89.0"
+    },
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "fos.debug.start",
+                "title": "FOS: Start QEMU + GDB"
+            }
+        ]
+    }
+}

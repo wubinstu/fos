@@ -27,4 +27,3 @@ int main(void)
     printf("v = %d\n", v);
     return 0;
 }
-

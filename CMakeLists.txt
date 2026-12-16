@@ -33,7 +33,7 @@
 # 3. No warranty of fitness for particular purpose or non-infringement is provided.
 
 
-cmake_minimum_required(VERSION 3.13...3.27)
+cmake_minimum_required(VERSION 3.30)
 
 project(fos
         DESCRIPTION ""
@@ -92,7 +92,7 @@ target_link_options(${PROJECT_NAME} PRIVATE
     -m32
     -nostdlib
     -no-pie
-    -Wl,--build-id=none                                         # -Wl, 是 GCC 编译驱动程序的一个特殊前缀, 
+    -Wl,--build-id=none                                         # -Wl, 是 GCC 编译驱动程序的一个特殊前缀,
                                                                 # 它的作用是告诉 GCC: "逗号后面的这部分内容, 不要自己处理, 直接原样传给底层的链接器 (通常是 ld)""
                                                                 # Build ID 是 GNU 链接器在生成 ELF 格式文件时, 默认嵌入的一个唯一标识符 (一串十六进制字符串) 通常存放在名为 .note.gnu.build-id 的 ELF 注释段中
                                                                 # 它的主要设计目的是关联调试信息, 当你发布一个被 strip (剥离符号) 的程序时

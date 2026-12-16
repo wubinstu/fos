@@ -13,7 +13,7 @@ MEMORY
     # USELESS (rx) : ORIGIN = 0x00000000, LENGTH = 1M
 }
 
-# SECTION 是 GNU ld 链接脚本的核心部分, 可以理解为: 
+# SECTION 是 GNU ld 链接脚本的核心部分, 可以理解为:
 # 在这里定义输出文件中有哪些输出 section, 以及每个输出 section 怎样由输入 section 组合而成, 放在什么地址
 
 SECTIONS

@@ -13,40 +13,13 @@
     "C_Cpp.clang_format_style": "file",
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
 
-    // cmake 调试器配置
-    "cmake.debugConfig": {
-        "type": "cppdbg",
-        "MIMode": "gdb",
-        "miDebuggerServerAddress": "${config:fos.gdbHost}:${config:fos.gdbPort}",
-        "stopAtConnect": true,
-        "stopAtEntry": true,
-        "setupCommands": [
-            {
-                "text": "set architecture i386",
-                "ignoreFailures": true
-            },
-            {
-                "text": "set disassembly-flavor intel",
-                "ignoreFailures": true
-            },
-            {
-                "text": "set pagination off",
-                "ignoreFailures": true
-            }
-        ],
-        "postRemoteConnectCommands": [
-            {
-                "text": "hbreak kernel_main",
-                "ignoreFailures": true
-            },
-            {
-                "text": "continue",
-                "ignoreFailures": true
-            }
-        ],
-        "preLaunchTask": "QEMU: DEBUG"
-    },
+    // cmake 配置
+    "cmake.options.statusBarVisibility": "hidden",
 
+    // 开启工作区扩展推荐
+    "extensions.ignoreRecommendations": false,
+
+    // 后缀映射
     "files.associations": {
         "*.S": "asm-collection",
         "*.s": "asm-collection"
