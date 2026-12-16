@@ -67,11 +67,11 @@ xorriso -version 2>&1 | head -n 3
 
 ## 4. 验证 32-bit freestanding 工具链
 
-当前 `test/init/build.sh` 已经包含这项验证。执行：
+当前 `test/env_install/build.sh` 已经包含这项验证。执行：
 
 ```bash
-bash test/init/build.sh
-file test/init/probe.elf
+bash test/env_install/build.sh
+file test/env_install/probe.elf
 ```
 
 预期输出包含：
@@ -97,8 +97,8 @@ gcc -m32 \
   -no-pie \
   -Wl,-e,_start \
   -Wl,--build-id=none \
-  -o test/init/probe.elf \
-  test/init/probe.c
+  -o test/env_install/probe.elf \
+  test/env_install/probe.c
 ```
 
 ## 5. 验证 KVM
@@ -163,7 +163,7 @@ sudo apt install gcc-multilib g++-multilib
 
 ### 链接时出现 i386/x86-64 架构不匹配
 
-确认编译和链接阶段都使用 `-m32`。当前 `test/init/build.sh` 已经同时包含编译和链接参数，可以直接作为参考。
+确认编译和链接阶段都使用 `-m32`。当前 `test/env_install/build.sh` 已经同时包含编译和链接参数，可以直接作为参考。
 
 ### 后续提示缺少 GRUB、`xorriso` 或 `mtools`
 
@@ -178,8 +178,8 @@ sudo apt install grub-pc-bin grub-efi-amd64-bin xorriso mtools
 ## 7. 安装完成检查清单
 
 - [ ] `gcc -m32` 可以编译 freestanding 代码。
-- [ ] `bash test/init/build.sh` 能生成 `test/init/probe.elf`。
-- [ ] `file test/init/probe.elf` 显示 32-bit ELF。
+- [ ] `bash test/env_install/build.sh` 能生成 `test/env_install/probe.elf`。
+- [ ] `file test/env_install/probe.elf` 显示 32-bit ELF。
 - [ ] `cmake --version` 和 `ninja --version` 正常。
 - [ ] `qemu-system-x86_64 --version` 和 `qemu-system-i386 --version` 正常。
 - [ ] `gdb --version` 正常。

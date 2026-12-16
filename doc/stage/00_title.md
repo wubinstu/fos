@@ -28,11 +28,11 @@
 目前已经完成：
 
 - 安装了 GCC、CMake、Ninja、QEMU、GDB 等工具。
-- 在 `test/init/` 放了编译和 KVM 启动探针。
+- 在 `test/env_install/` 放了编译和 KVM 启动探针。
 - 能从终端编译一个 32-bit freestanding ELF。
 - 能启动 QEMU，并确认 KVM 在当前环境可用。
 
-`test/init` 是“环境探针”，还不是正式内核。第一阶段会把它变成正式内核目录，但不会删除这些探针。
+`test/env_install` 是“环境探针”，还不是正式内核。第一阶段会把它变成正式内核目录，但不会删除这些探针。
 
 ## 3. 阶段总览
 

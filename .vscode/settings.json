@@ -1,4 +1,9 @@
 {
+    // 项目配置
+    "fos.gdbHost": "127.0.0.1",
+    "fos.gdbPort": 1234,
+
+    // 开发环境配置
     "C_Cpp.intelliSenseEngine": "disabled",
     "C_Cpp.autocomplete": "default",
     "C_Cpp.codeFolding": "enabled",
@@ -7,10 +12,12 @@
     "C_Cpp.formatting": "clangFormat",
     "C_Cpp.clang_format_style": "file",
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+
+    // cmake 调试器配置
     "cmake.debugConfig": {
         "type": "cppdbg",
         "MIMode": "gdb",
-        "miDebuggerServerAddress": "localhost:1234",
+        "miDebuggerServerAddress": "${config:fos.gdbHost}:${config:fos.gdbPort}",
         "stopAtConnect": true,
         "stopAtEntry": true,
         "setupCommands": [
@@ -38,5 +45,10 @@
             }
         ],
         "preLaunchTask": "QEMU: DEBUG"
+    },
+
+    "files.associations": {
+        "*.S": "asm-collection",
+        "*.s": "asm-collection"
     }
 }

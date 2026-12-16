@@ -14,6 +14,7 @@ from pathlib import Path
 # 要格式化的文件夹（位于脚本所在目录的上级目录）
 DIRS = [
     "test",
+    "src"
 ]
 
 # 支持的 C/C++ 文件扩展名

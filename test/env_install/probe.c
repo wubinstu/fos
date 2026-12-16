@@ -5,4 +5,3 @@ void _start () {
         __asm__ volatile ("hlt");
     }
 }
-

@@ -1,20 +1,21 @@
 {
     "version": "2.0.0",
-    "tasks": [
+    "tasks":
+    [
         {
-            "label": "FOS: BUILD",
+            "label": "ASM_PLAY: CLEAN",
             "type": "shell",
             "command": "cmake",
             "args": [
                 "--build",
                 "${command:cmake.buildDirectory}",
                 "--target",
-                "fos"
+                "assembly-play-clean"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
-            "group": "build",
+            "isBackground": false,
             "problemMatcher": []
         },
         {

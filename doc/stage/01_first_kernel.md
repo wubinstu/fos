@@ -1,12 +1,12 @@
 # 第一阶段：第一个能输出、能调试的内核
 
-> 前置条件：已经完成 [环境安装](../env_install.md)，`test/init` 的编译和 KVM 启动探针可用。
+> 前置条件：已经完成 [环境安装](../env_install.md)，`test/env_install` 的编译和 KVM 启动探针可用。
 >
 > 本阶段成果：使用 CMake 构建正式内核，在 QEMU 串口看到输出，并用 GDB 暂停到内核函数中。
 
 ## 1. 这一章学什么
 
-当前 `test/init/probe.c` 只做了一件事：进入 `_start` 后无限停机。它能编译，KVM 启动探针也可用，但内核没有任何可观察的效果。
+当前 `test/env_install/probe.c` 只做了一件事：进入 `_start` 后无限停机。它能编译，KVM 启动探针也可用，但内核没有任何可观察的效果。
 
 本章把它扩展成一个真正的小内核，完成四件事：
 
@@ -41,7 +41,7 @@
 mkdir -p src/kernel
 ```
 
-暂时保留 `test/init/`，它继续作为环境探针。正式内核源码放入：
+暂时保留 `test/env_install/`，它继续作为环境探针。正式内核源码放入：
 
 ```text
 src/kernel/
