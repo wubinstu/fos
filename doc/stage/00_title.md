@@ -1,9 +1,10 @@
 # FOS 开发教程：总体纲领
 
-> 状态：第一阶段开放学习。
+> 状态：第二阶段开放学习。
 >
-> 安装准备见 [环境安装](../env_install.md)，当前阶段见
-> [01：第一个能输出、能调试的内核](01_first_kernel.md)。
+> 安装准备见 [环境安装](../env_install.md)，第一阶段见
+> [01：第一个能输出、能调试的内核](01_first_kernel.md)，当前阶段见
+> [02：启动约定与内存布局](02_boot_and_memory_layout.md)。
 > 第一章原始快照与工程化快照的差异见
 > [第一阶段偏离说明](01_first_kernel_deviation.md)。
 
@@ -27,21 +28,22 @@
 
 ## 2. 当前起点
 
-目前已经完成：
+第一阶段已经完成：
 
-- 安装了 GCC、CMake、Ninja、QEMU、GDB 等工具。
-- 在 `test/env_install/` 放了编译和 KVM 启动探针。
-- 能从终端编译一个 32-bit freestanding ELF。
-- 能启动 QEMU，并确认 KVM 在当前环境可用。
+- 使用 CMake + Ninja 构建带符号的 32-bit freestanding ELF。
+- 通过最小 Multiboot 1 头让 QEMU 加载内核。
+- 在 COM1 串口看到内核输出。
+- 使用 GDB 连接 QEMU，并暂停到 `kernel_main`。
+- 已经建立一键调试配置和本地工作区扩展。
 
-`test/env_install` 是“环境探针”，还不是正式内核。第一阶段会把它变成正式内核目录，但不会删除这些探针。
+`test/env_install/` 仍然保留为环境探针。第二阶段从 `fos-engineered-chapter-01` 开始，重点观察启动约定和内存布局，不改变第一阶段的构建与调试链路。
 
 ## 3. 阶段总览
 
 | 阶段 | 主题 | 阶段成果 | 状态 |
 |---|---|---|---|
-| 01 | 第一个正式内核 | CMake 构建内核，QEMU 串口输出，GDB 断点调试 | 现在学习 |
-| 02 | 启动约定与内存布局 | 理解 Multiboot、GRUB、链接脚本、入口和栈 | 后续开放 |
+| 01 | 第一个正式内核 | CMake 构建内核，QEMU 串口输出，GDB 断点调试 | 已完成 |
+| 02 | 启动约定与内存布局 | 读取 Multiboot 信息，导出链接符号，观察 section 与栈 | 现在学习 |
 | 03 | 中断与基本设备 | IDT、异常处理、定时器、键盘输入 | 后续开放 |
 | 04 | 内存管理 | 物理内存分配、分页、内核堆 | 后续开放 |
 | 05 | 进程与调度 | 任务、上下文切换、简单调度器 | 后续开放 |
@@ -71,7 +73,8 @@ fos/
 │   └── stage/
 │       ├── 00_title.md     # 总体路线，本文件
 │       ├── 01_first_kernel.md
-│       └── 01_first_kernel_deviation.md
+│       ├── 01_first_kernel_deviation.md
+│       └── 02_boot_and_memory_layout.md
 ├── scripts/                # 格式化、运行、调试等辅助脚本
 ├── src/
 │   └── kernel/             # 正式内核源码
@@ -88,7 +91,7 @@ fos/
 └── .cache/                 # 工具缓存，不手工管理
 ```
 
-第一阶段完成后，`src/` 中会增加：
+第一阶段的 `src/` 结构是：
 
 ```text
 src/
@@ -110,15 +113,15 @@ src/
 |---|---|
 | CMake | 描述“有哪些目标、使用哪些编译选项、生成什么文件” |
 | Ninja | 快速执行 CMake 生成的构建任务 |
-| Shell 脚本 | 封装“运行 QEMU、调试、制作镜像”等操作 |
+| Python/Shell 脚本 | 封装“运行 QEMU、调试、制作镜像”等操作 |
 
 不需要现在手写 Makefile。Makefile 不是学习内核的必经之路，而且 CMake 最终也可能生成 Makefile 或 Ninja 文件；同时维护两套构建描述容易产生不一致。
 
-也不建议现在自己写一套构建脚本替代 CMake。第一阶段只让 Shell 脚本负责启动和调试，编译仍然交给 CMake：
+也不建议现在自己写一套构建脚本替代 CMake。脚本只负责启动和调试，编译仍然交给 CMake：
 
 ```text
 CMake + Ninja：构建
-scripts/*.sh：运行和调试
+scripts/*.py：运行和调试
 QEMU：执行内核
 GDB：观察内核
 ```
@@ -149,7 +152,7 @@ GDB 查看 fos.elf 的符号和源码
 
 - 可以用 CMake Tools 选择构建目标、点击构建。
 - 不要用 CMake Tools 默认的“直接启动目标”方式调试内核。
-- 第一阶段会创建一个独立的 VS Code 调试配置：先启动 QEMU，再让 GDB 连接它。
+- 第一阶段已创建一个独立的 VS Code 调试配置：先启动 QEMU，再让 GDB 连接它。
 - GDB 看到的是 QEMU 中的虚拟 CPU，不是宿主机进程。
 
 ## 7. 第一阶段的完成标准
@@ -165,3 +168,18 @@ GDB 查看 fos.elf 的符号和源码
 - [ ] 说清楚 CMake、QEMU、GDB 各自负责什么。
 
 达到这些标准后，再进入启动约定与内存布局阶段。
+
+## 8. 第二阶段的完成标准
+
+完成 [02](02_boot_and_memory_layout.md) 后，应该能够：
+
+- [ ] 区分 Multiboot 头魔数 `0x1BADB002` 和启动信息魔数 `0x2BADB002`。
+- [ ] 说明 `_start` 入口时 `EAX` 和 `EBX` 的含义。
+- [ ] 从 Multiboot information structure 读取基本内存信息。
+- [ ] 使用链接脚本导出 section 和栈的边界符号。
+- [ ] 解释 `.bss` 的文件大小与运行时内存大小的区别。
+- [ ] 使用 `readelf`、`nm` 和 `objdump` 核对内核布局。
+- [ ] 使用 GDB 在 `_start` 观察 `EAX`、`EBX` 和 `ESP`。
+- [ ] 说清楚 QEMU `-kernel` 启动与以后 GRUB 启动的共同约定。
+
+达到这些标准后，再进入中断与基本设备阶段。
